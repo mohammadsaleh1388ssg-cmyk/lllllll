@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d18">
+  <meta name="description" content="NEXORA AI؛ دستیار هوشمند فارسی برای گفت‌وگو، یادگیری و برنامه‌نویسی">
+  <title>NEXORA AI | دستیار هوشمند</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark"><span>N</span><i></i></div>
+        <div class="brand-copy"><strong>NEXORA <span>AI</span></strong><small>INTELLIGENCE, REIMAGINED</small></div>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn"><span class="plus">＋</span> گفت‌وگوی جدید</button>
+      <div class="sidebar-label">فضای گفتگوها</div>
+      <div class="history-list" id="historyList"><div class="history-empty">هنوز گفت‌وگویی نداری</div></div>
+      <div class="sidebar-bottom">
+        <div class="status-card">
+          <span class="status-dot" id="statusDot"></span>
+          <div><strong id="statusTitle">در حال بررسی اتصال...</strong><small id="statusSubtitle">آماده‌سازی دستیار</small></div>
+        </div>
+        <div class="sidebar-footer"><span class="mini-shield">◆</span> گفتگوها روی همین دستگاه ذخیره می‌شوند</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn mobile-menu" id="mobileMenuBtn" aria-label="باز کردن منو">☰</button>
+          <div class="mobile-brand">NEXORA <span>AI</span></div>
+          <div class="page-context"><span class="context-dot"></span><span>فضای هوشمند</span></div>
+        </div>
+        <div class="topbar-left">
+          <div class="model-pill"><span class="sparkle">✦</span><span id="modelLabel">NEXORA Engine</span></div>
+          <button class="icon-btn" id="settingsBtn" title="تنظیمات اتصال" aria-label="تنظیمات اتصال">⚙</button>
+          <button class="icon-btn" id="clearBtn" title="پاک کردن گفت‌وگوی فعلی" aria-label="پاک کردن گفت‌وگو">⌫</button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="welcomePanel">
+          <div class="orb-wrap"><div class="orb"><div class="orb-core"></div><span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span></div><span class="orb-star star-a">✦</span><span class="orb-star star-b">✧</span></div>
+          <div class="eyebrow"><span></span> YOUR PERSONAL AI ASSISTANT</div>
+          <h1>سلام، آماده‌ای <em>بدرخشی؟</em></h1>
+          <p class="welcome-text">من NEXORA هستم؛ برای فکر کردن، یاد گرفتن، ساختن و حل مسئله کنارتم.<br>از کجا شروع کنیم؟</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="یک برنامه روزانه کاربردی برای یادگیری و پیشرفت طراحی کن."><span class="suggestion-icon violet">✧</span><span><b>برنامه‌ریزی هوشمند</b><small>برای هدف‌هایم یک مسیر بساز</small></span><i>↗</i></button>
+            <button class="suggestion" data-prompt="یک ایده خلاقانه برای ساخت یک وب‌سایت مدرن پیشنهاد بده و مراحل ساختش را بگو."><span class="suggestion-icon blue">⌘</span><span><b>خلق یک پروژه</b><small>ایده‌ام را به واقعیت تبدیل کن</small></span><i>↗</i></button>
+            <button class="suggestion" data-prompt="مفهوم هوش مصنوعی را ساده و با مثال‌های جذاب توضیح بده."><span class="suggestion-icon pink">◎</span><span><b>یادگیری عمیق</b><small>یک موضوع را ساده یاد بگیرم</small></span><i>↗</i></button>
+            <button class="suggestion" data-prompt="در نوشتن یک کد تمیز و حرفه‌ای برای یک پروژه کوچک کمکم کن."><span class="suggestion-icon green">&lt;/&gt;</span><span><b>دستیار برنامه‌نویسی</b><small>کد بنویسیم و خطاها را حل کنیم</small></span><i>↗</i></button>
+          </div>
+          <div class="welcome-note"><span>✦</span> یک سؤال بنویس؛ باقی مسیر با هم</div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="هر چیزی در ذهنته اینجا بنویس..." aria-label="پیام شما" maxlength="12000"></textarea>
+          <div class="composer-tools">
+            <div class="composer-hint"><span class="enter-key">↵</span> برای ارسال Enter را بزن · برای خط جدید Shift + Enter</div>
+            <div class="composer-actions">
+              <button type="button" class="tool-btn" id="voiceBtn" title="ورودی صوتی" aria-label="ورودی صوتی">♩</button>
+              <button type="submit" class="send-btn" id="sendBtn" disabled><span>ارسال</span><b>↑</b></button>
+            </div>
+          </div>
+        </form>
+        <div class="disclaimer">NEXORA AI ممکن است اشتباه کند؛ اطلاعات مهم را بررسی کن.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

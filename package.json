@@ -1,0 +1,12 @@
+{
+  "name": "nexora-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXORA AI - Persian AI chat web app with OpenAI-compatible and Ollama support",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
